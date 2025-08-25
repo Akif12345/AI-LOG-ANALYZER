@@ -1,0 +1,63 @@
+{
+  "id": null,
+  "uid": "ai-logs",
+  "title": "AI-Powered DevOps with Victoria Metrics",
+  "tags": ["ai", "devops", "victoria-metrics", "anomaly-detection"],
+  "timezone": "browser",
+  "schemaVersion": 30,
+  "version": 1,
+  "panels": [
+    {
+      "id": 1,
+      "title": " System Health Score",
+      "type": "gauge",
+      "targets": [
+        { "expr": "ai_system_health", "legendFormat": "Health Score" }
+      ],
+      "gridPos": { "h": 8, "w": 8, "x": 0, "y": 0 },
+      "fieldConfig": {
+        "defaults": {
+          "min": 0,
+          "max": 100,
+          "thresholds": {
+            "steps": [
+              { "color": "red", "value": 0 },
+              { "color": "yellow", "value": 50 },
+              { "color": "green", "value": 80 }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 2,
+      "title": "Total Incidents",
+      "type": "stat",
+      "targets": [
+        { "expr": "log_incident_total", "legendFormat": "Incidents" }
+      ],
+      "gridPos": { "h": 4, "w": 8, "x": 8, "y": 0 }
+    },
+    {
+      "id": 3,
+      "title": "Total Warnings",
+      "type": "stat",
+      "targets": [
+        { "expr": "log_warning_total", "legendFormat": "Warnings" }
+      ],
+      "gridPos": { "h": 4, "w": 8, "x": 8, "y": 4 }
+    },
+    {
+      "id": 4,
+      "title": "Incident and Warning Trends",
+      "type": "timeseries",
+      "targets": [
+        { "expr": "log_incident_total", "legendFormat": "Total Incidents" },
+        { "expr": "log_warning_total", "legendFormat": "Total Warnings" }
+      ],
+      "gridPos": { "h": 8, "w": 16, "x": 0, "y": 8 }
+    }
+  ],
+  "time": { "from": "now-1h", "to": "now" },
+  "refresh": "10s"
+}
